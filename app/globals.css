@@ -1,0 +1,31 @@
+@import "tailwindcss";
+
+:root {
+  --background: #fffde7;
+}
+
+body {
+  background-color: #fffde7;
+  font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', Arial, sans-serif;
+  min-height: 100vh;
+}
+
+@keyframes popIn {
+  0%   { transform: scale(0.4); opacity: 0; }
+  65%  { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+
+@keyframes confettiFall {
+  0%   { transform: translateY(0)     rotate(0deg)   scale(1);   opacity: 1; }
+  100% { transform: translateY(220px) rotate(720deg) scale(0.4); opacity: 0; }
+}
+
+@keyframes sparkle {
+  0%, 100% { transform: scale(1)    rotate(0deg); }
+  50%       { transform: scale(1.4) rotate(180deg); }
+}
+
+.popup-enter { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.confetti-piece { animation: confettiFall 1.4s ease-in forwards; }
+.sparkle-ring  { animation: sparkle 0.8s ease-in-out infinite; }
